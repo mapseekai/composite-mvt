@@ -104,7 +104,7 @@ fn each_tile_selects_its_own_winners_in_source_and_field_order() {
                     feature.properties_vec().unwrap(),
                     [("source", MvtValueRef::UInt(id))]
                 );
-                assert_eq!(feature.geometry_commands(), [9, 2 * id as u32, 14]);
+                assert!(feature.geometry_commands().eq([9, 2 * id as u32, 14]));
                 assert!(features.next().is_none());
             }
         }
@@ -220,6 +220,11 @@ fn scanned_sources_report_malformed_wire_data_with_source_id() {
         b"\x1a\x06\x0a\x01a\x12\x01\x80",
         b"\x1a\x08\x0a\x01a\x12\x03\x22\x01\x80",
         b"\x1a\x06\x0a\x01a\x22\x01\x80",
+        b"\x1a\x07\x0a\x01a\x22\x02\x08\x00", // Value string with a varint tag.
+        b"\x1a\x08\x0a\x01a\x22\x03\x0a\x01\xff", // Value string with invalid UTF-8.
+        b"\x1a\x07\x0a\x01a\x22\x02\x10\x00", // Value float with a varint tag.
+        b"\x1a\x07\x0a\x01a\x22\x02\x18\x00", // Value double with a varint tag.
+        b"\x1a\x07\x0a\x01a\x22\x02\x22\x00", // Value int with a length-delimited tag.
     ];
     for policy in KEEP_POLICIES {
         let composer = builder(policy).build().unwrap();

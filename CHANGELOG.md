@@ -7,6 +7,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Upgrade `fast-mvt` to 0.8.1. Downcasts of `SourceError` causes to `fast_mvt::MvtError` use
+  the 0.8.1 type.
+
 ### Fixed
 
 - Reject composite tiles that exceed the Protobuf message size limit before allocating the output.

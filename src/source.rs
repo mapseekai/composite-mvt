@@ -57,8 +57,8 @@ pub enum Compression {
     None,
     /// RFC 1952 gzip bytes, enabled by the `gzip` feature.
     ///
-    /// With `flate2` 1.1.9, each input member's optional file name and comment fields are
-    /// limited to 65,535 bytes each, excluding their terminating NUL bytes.
+    /// The gzip decoder limits each input member's optional file name and comment to
+    /// 65,535 bytes each, excluding their terminating NUL bytes.
     Gzip,
     /// Zstandard bytes, enabled by the `zstd` feature.
     Zstd,

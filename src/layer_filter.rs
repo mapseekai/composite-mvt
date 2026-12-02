@@ -4,7 +4,6 @@ use std::collections::hash_map::Entry;
 use buffa::DecodeError;
 use buffa::encoding::{self, Tag, WireType};
 use buffa::types;
-use fast_mvt::proto::Value;
 
 use crate::error::{ComposeErrorKind, SourceErrorKind};
 use crate::{ComposeError, MvtSource, SourceError};
@@ -24,6 +23,14 @@ const FEATURE_ID: u32 = 1;
 const FEATURE_TAGS: u32 = 2;
 const FEATURE_TYPE: u32 = 3;
 const FEATURE_GEOMETRY: u32 = 4;
+
+const VALUE_STRING: u32 = 1;
+const VALUE_FLOAT: u32 = 2;
+const VALUE_DOUBLE: u32 = 3;
+const VALUE_INT: u32 = 4;
+const VALUE_UINT: u32 = 5;
+const VALUE_SINT: u32 = 6;
+const VALUE_BOOL: u32 = 7;
 
 #[derive(Debug, Clone, Copy)]
 pub(crate) enum Precedence {
@@ -110,8 +117,6 @@ fn message_bytes<'a>(tag: Tag, input: &mut &'a [u8]) -> Result<&'a [u8], DecodeE
 }
 
 fn layer_name(mut input: &[u8]) -> Result<&str, DecodeError> {
-    use buffa::HasMessageView as _;
-
     let mut name = "";
     while !input.is_empty() {
         let tag = Tag::decode(&mut input)?;
@@ -124,9 +129,7 @@ fn layer_name(mut input: &[u8]) -> Result<&str, DecodeError> {
                 }
             }
             LAYER_FEATURES => scan_feature(message_bytes(tag, &mut input)?)?,
-            LAYER_VALUES => {
-                Value::decode_view(message_bytes(tag, &mut input)?)?;
-            }
+            LAYER_VALUES => scan_value(message_bytes(tag, &mut input)?)?,
             LAYER_EXTENT | LAYER_VERSION => {
                 encoding::check_wire_type(tag, WireType::Varint)?;
                 encoding::decode_varint(&mut input)?;
@@ -135,6 +138,27 @@ fn layer_name(mut input: &[u8]) -> Result<&str, DecodeError> {
         }
     }
     Ok(name)
+}
+
+fn scan_value(mut input: &[u8]) -> Result<(), DecodeError> {
+    while !input.is_empty() {
+        let tag = Tag::decode(&mut input)?;
+        match tag.field_number() {
+            VALUE_STRING => {
+                encoding::check_wire_type(tag, WireType::LengthDelimited)?;
+                types::borrow_str(&mut input)?;
+                continue;
+            }
+            VALUE_FLOAT => encoding::check_wire_type(tag, WireType::Fixed32)?,
+            VALUE_DOUBLE => encoding::check_wire_type(tag, WireType::Fixed64)?,
+            VALUE_INT | VALUE_UINT | VALUE_SINT | VALUE_BOOL => {
+                encoding::check_wire_type(tag, WireType::Varint)?;
+            }
+            _ => {}
+        }
+        encoding::skip_field(tag, &mut input)?;
+    }
+    Ok(())
 }
 
 fn scan_feature(mut input: &[u8]) -> Result<(), DecodeError> {

@@ -56,8 +56,8 @@ follows the normal output encoding path.
 The complete uncompressed result must be smaller than 2 GiB, even when compressed output is
 requested. See the [Protobuf message size limit](https://protobuf.dev/programming-guides/encoding/#encoded-proto-size-limitations).
 
-With flate2 1.1.9, the optional file name and comment in each gzip input member are each limited to
-65,535 bytes, excluding their terminating NUL bytes.
+The gzip decoder limits the optional file name and comment in each input member to 65,535 bytes
+each, excluding their terminating NUL bytes.
 
 For source metadata, `MvtSource::from_mvt` and `from_mvts` auto-detect only gzip and Zstandard
 frames; other samples are treated as raw MVT. Use `from_mvt_with_compression` or

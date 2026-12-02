@@ -41,7 +41,7 @@ assert_eq!(composer.output_compression().content_encoding(), Some("gzip"));
 
 无论输出是否压缩，完整瓦片的原始 Protobuf 长度都必须小于 2 GiB。[Protobuf 消息长度限制](https://protobuf.dev/programming-guides/encoding/#encoded-proto-size-limitations)
 
-使用 flate2 1.1.9 时，每个 gzip 输入成员的可选文件名和注释分别最多为 65,535 字节，不计末尾的 NUL。
+gzip 解码时，每个输入成员的可选文件名和注释分别最多为 65,535 字节，不计末尾的 NUL。
 
 对于源元数据，`MvtSource::from_mvt` 与 `from_mvts` 只会自动识别 gzip 和 Zstandard 帧，其他样本按原始 MVT 处理。Brotli 样本须通过 `from_mvt_with_compression` 或 `from_mvts_with_compression` 显式指定 `Compression::Brotli`。样本构造方法会拒绝零字节输入。
 
