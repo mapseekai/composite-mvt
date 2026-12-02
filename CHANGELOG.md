@@ -7,8 +7,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-02
+
 ### Changed
 
+- `BuildError`, `SourceError`, and `ComposeError` are now opaque structs. Replace matches on
+  their enum variants with the classification and detail methods on each error type.
 - Upgrade `fast-mvt` to 0.8.1. Downcasts of `SourceError` causes to `fast_mvt::MvtError` use
   the 0.8.1 type.
 
