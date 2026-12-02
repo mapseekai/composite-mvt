@@ -104,7 +104,7 @@ fn each_tile_selects_its_own_winners_in_source_and_field_order() {
                     feature.properties_vec().unwrap(),
                     [("source", MvtValueRef::UInt(id))]
                 );
-                assert!(feature.geometry_commands().eq([9, 2 * id as u32, 14]));
+                assert_eq!(feature.geometry_commands(), [9, 2 * id as u32, 14]);
                 assert!(features.next().is_none());
             }
         }

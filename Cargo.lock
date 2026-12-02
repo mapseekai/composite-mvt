@@ -201,7 +201,7 @@ dependencies = [
 
 [[package]]
 name = "composite-mvt"
-version = "0.4.0"
+version = "0.4.1"
 dependencies = [
  "axum",
  "brotli",
@@ -253,14 +253,13 @@ checksum = "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826"
 
 [[package]]
 name = "fast-mvt"
-version = "0.8.1"
+version = "0.7.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c22f09443fe017cce60faf6750511b6084eee628e21af9d028c1c389e59d9089"
+checksum = "852aa4708f6b1b09274ac76f91faa312ce7ff736ac458f41cb9ac1f5329c2933"
 dependencies = [
  "buffa",
  "foldhash 0.2.0",
  "geo-types",
- "hashbrown 0.17.2",
  "thiserror",
  "usize_cast",
 ]

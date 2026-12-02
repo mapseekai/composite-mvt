@@ -7,7 +7,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-02
+
+### Fixed
+
+- Restore the sample parser's element memory limit by using `fast-mvt` 0.7.3. Downcasts of
+  `SourceError` causes to `fast_mvt::MvtError` use the 0.7.3 type.
+
 ## [0.4.0] - 2026-12-02
+
+GitHub tag only.
 
 ### Changed
 
