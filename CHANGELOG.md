@@ -7,6 +7,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-05
+
+### Changed
+
+- Remove hosted Codex AI review from pull request and release workflows. Keep deterministic
+  quality checks, release candidate verification, and crates.io trusted publishing safeguards.
+- No changes to the library API or implementation.
+
 ## [0.4.1] - 2026-12-02
 
 ### Fixed
