@@ -38,8 +38,6 @@ jobs:
       contents: read
     with:
       candidate_sha: ${{ needs.resolve-candidate.outputs.sha }}
-    secrets:
-      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
 
   publish:
     needs: [resolve-candidate, release-review]
